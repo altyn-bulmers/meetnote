@@ -334,6 +334,15 @@ class Api:
     def set_mic(self, on: bool) -> None:
         self._app.ctl.set_mic(bool(on))
 
+    def devices(self) -> dict:
+        return devices.choices()
+
+    def set_device(self, src: str, name: str) -> None:
+        """Make `name` the default input ("me") or output ("others"); recording follows it."""
+        if src not in devices.KIND:
+            raise ValueError(f"unknown source: {src}")
+        devices.set_default(src, str(name))
+
     def save_notes(self, sid: str, text: str) -> bool:
         self._app.session(str(sid)).write_notes(str(text))
         return True

@@ -50,7 +50,7 @@ Raw PCM carries no timestamps, and samples stop flowing while a device switches 
 
 ## Devices
 
-The input stream has no device and the output stream records `@DEFAULT_MONITOR@`. WirePlumber's `follow` policy moves both when the default device changes, so headphones and Bluetooth need no restart. The streams never set the Communication media role, which would force a Bluetooth headset into its low-quality call profile. Device names come from `pactl` every 2 s.
+The input stream has no device and the output stream records `@DEFAULT_MONITOR@`. WirePlumber's `follow` policy moves both when the default device changes, so headphones and Bluetooth need no restart. The streams never set the Communication media role, which would force a Bluetooth headset into its low-quality call profile. Device names come from `pactl` every 2 s. The menus next to the meters list the inputs and outputs that `pactl` reports, without monitors and unplugged ports, and make the chosen one the system default with `pactl set-default-source` or `set-default-sink`; the streams then follow it like any other change of default.
 
 ## Transcription
 
