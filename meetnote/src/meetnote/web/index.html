@@ -16,8 +16,8 @@
   <input id="title" class="title" placeholder="Meeting title" maxlength="200" spellcheck="false">
   <div class="meters">
     <button id="mic" class="mic" title="Mute your microphone in meetnote: what you say is not recorded">Mic on</button>
-    <div class="meter"><span class="label">Me</span><span class="bar"><span id="lvl-me"></span></span><span id="dev-me" class="dev"></span></div>
-    <div class="meter"><span class="label">Others</span><span class="bar"><span id="lvl-others"></span></span><span id="dev-others" class="dev"></span></div>
+    <div class="meter"><span class="label">Me</span><span class="bar"><span id="lvl-me"></span></span><select id="dev-me" class="dev" aria-label="Microphone"></select></div>
+    <div class="meter"><span class="label">Others</span><span class="bar"><span id="lvl-others"></span></span><select id="dev-others" class="dev" aria-label="Speakers: meetnote records what plays here"></select></div>
   </div>
   <span id="status" class="status"></span>
 </header>

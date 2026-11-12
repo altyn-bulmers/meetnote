@@ -35,7 +35,7 @@ For the Claude features, install [Claude Code](https://claude.com/claude-code) a
 Open meetnote from the app grid, or run `.venv/bin/meetnote`. Press Start recording, take notes while the transcript fills in, and press Stop at the end. Past meetings are listed on the left.
 
 - **Mic on / Mic muted** stops recording your microphone, for example while you are muted in the call.
-- **Headphones** can be plugged in or switched at any time; recording follows the system's default input and output.
+- **Devices**: the menus next to Me and Others choose the microphone and the output to record, for example AirPods. They set the system's default input and output, which recording follows, so you can switch at any time. Choose the output that your call app plays to, or the other side is not recorded.
 - **Laptop speakers**: the microphone also hears the call. meetnote hides "Me" lines that repeat what "Others" just said; "Show echo lines" shows them.
 - **Ask Claude** (right panel, or Ctrl+K): Claude answers from the last 10 minutes of transcript and your notes, or from the whole meeting if you tick the box. **Pop out** opens a small window that stays on top of the call. Without a connection a question fails within seconds and offers Retry.
 - **Summary**: after Stop, the Summary tab next to Notes fills in once the transcript is complete. If Claude cannot be reached, the summary is written the next time meetnote starts, or when you press Try again.

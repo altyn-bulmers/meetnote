@@ -149,6 +149,42 @@ function setLevel(src, value) {
   $(`lvl-${src}`).style.width = `${Math.round(Math.min(1, Math.max(0, value)) * 100)}%`;
 }
 
+// --- device menus: each one sets the system default input or output, which the recorder follows
+
+let deviceList = "";  // the list shown, as JSON, so that the menus are rebuilt only when it changes
+
+async function refreshDevices() {
+  const menus = ["me", "others"].map((src) => $(`dev-${src}`));
+  if (menus.includes(document.activeElement)) return;  // do not rebuild a menu while it is in use
+  let list;
+  try { list = await api().devices(); } catch (err) { return; }
+  const json = JSON.stringify(list);
+  if (json === deviceList) return;
+  deviceList = json;
+  for (const src of ["me", "others"]) {
+    const options = list[src].map((d) => {
+      const option = el("option", "", d.description);
+      option.value = d.name;
+      option.selected = d.default;
+      return option;
+    });
+    if (!options.length) options.push(el("option", "", "No device"));
+    $(`dev-${src}`).replaceChildren(...options);
+    const current = list[src].find((d) => d.default);
+    $(`dev-${src}`).title = current ? current.description : "No device";
+  }
+}
+
+for (const src of ["me", "others"]) {
+  $(`dev-${src}`).addEventListener("change", async (e) => {
+    e.target.blur();
+    try { await call("set_device", src, e.target.value); } finally {
+      deviceList = "";
+      refreshDevices();
+    }
+  });
+}
+
 setInterval(() => {
   if (state.recording && state.since) $("timer").textContent = duration(Date.now() / 1000 - state.since);
 }, 500);
@@ -482,8 +518,7 @@ function handle(kind, d) {
       setLevel("others", d.others);
       break;
     case "device":
-      $(`dev-${d.src}`).textContent = d.name;
-      $(`dev-${d.src}`).title = d.name;
+      refreshDevices();
       break;
     case "line":
       if (d.id === state.current) addLine(d);
@@ -572,10 +607,8 @@ async function init() {
   state.recordingId = st.session;
   state.since = st.since;
   state.mic = st.mic;
-  for (const src of ["me", "others"]) {
-    $(`dev-${src}`).textContent = st.devices[src] || "";
-    $(`dev-${src}`).title = st.devices[src] || "";
-  }
+  refreshDevices();
+  setInterval(refreshDevices, 3000);  // devices come and go, e.g. when earphones connect
   updateBar();
   const missing = st.models_missing.length > 0;
   $("setup").hidden = !missing;
